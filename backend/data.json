@@ -13,7 +13,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.268Z",
-      "updatedAt": "2026-06-13T11:03:20.424Z"
+      "updatedAt": "2026-06-13T11:30:53.271Z"
     },
     {
       "_id": "59c6d9e7-6c7e-46a0-9c7f-8d6e4d967348",
@@ -26,9 +26,9 @@
       "tle_line1": "1 54201U 22135A   26159.25000000  .00005234  00000-0  23145-3 0  9991",
       "tle_line2": "2 54201  53.2145  85.4321 0001421 112.4356 247.9823 15.02342312154321",
       "status": "active",
-      "risk_status": "safe",
+      "risk_status": "critical",
       "createdAt": "2026-06-13T05:25:39.270Z",
-      "updatedAt": "2026-06-13T11:03:20.428Z"
+      "updatedAt": "2026-06-13T11:30:53.353Z"
     },
     {
       "_id": "350c697b-4144-4eb3-815b-66596396e1af",
@@ -43,7 +43,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.273Z",
-      "updatedAt": "2026-06-13T11:03:20.431Z"
+      "updatedAt": "2026-06-13T11:30:53.278Z"
     },
     {
       "_id": "8dcc8c0b-77e6-404d-af63-f4547d782633",
@@ -58,7 +58,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.276Z",
-      "updatedAt": "2026-06-13T11:03:20.435Z"
+      "updatedAt": "2026-06-13T11:30:53.282Z"
     },
     {
       "_id": "858bd5ac-9ba1-4be4-baf5-eee074574ee7",
@@ -73,7 +73,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.279Z",
-      "updatedAt": "2026-06-13T11:03:20.438Z"
+      "updatedAt": "2026-06-13T11:30:53.285Z"
     },
     {
       "_id": "6af63154-ce65-4d7a-8959-586325f504b8",
@@ -88,7 +88,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.282Z",
-      "updatedAt": "2026-06-13T11:03:20.440Z"
+      "updatedAt": "2026-06-13T11:30:53.287Z"
     },
     {
       "_id": "f45ceeb8-857f-4f35-8591-bb57d28fadb8",
@@ -103,7 +103,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.285Z",
-      "updatedAt": "2026-06-13T11:03:20.443Z"
+      "updatedAt": "2026-06-13T11:30:53.291Z"
     },
     {
       "_id": "636e59a9-3e9e-4cb3-a9f8-9b736e860543",
@@ -118,7 +118,7 @@
       "status": "active",
       "risk_status": "critical",
       "createdAt": "2026-06-13T05:25:39.288Z",
-      "updatedAt": "2026-06-13T11:03:20.466Z"
+      "updatedAt": "2026-06-13T11:30:53.317Z"
     },
     {
       "_id": "3b451a43-c943-4b68-b030-8da513ce5981",
@@ -131,9 +131,9 @@
       "tle_line1": "1 38771U 12049A   26159.41025641  .00000012  00000-0  11042-4 0  9994",
       "tle_line2": "2 38771  98.7012 110.1234 0001100  95.4321 264.6789 14.21023456123456",
       "status": "active",
-      "risk_status": "critical",
+      "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.290Z",
-      "updatedAt": "2026-06-13T11:03:20.500Z"
+      "updatedAt": "2026-06-13T11:30:53.297Z"
     },
     {
       "_id": "ec58568b-3b3b-43ea-aeaf-214d63b43a02",
@@ -148,7 +148,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.294Z",
-      "updatedAt": "2026-06-13T11:03:20.452Z"
+      "updatedAt": "2026-06-13T11:30:53.300Z"
     },
     {
       "_id": "b708fc2a-0fc8-4277-92f5-aac1dc1aad1c",
@@ -163,7 +163,7 @@
       "status": "active",
       "risk_status": "safe",
       "createdAt": "2026-06-13T05:25:39.298Z",
-      "updatedAt": "2026-06-13T11:03:20.455Z"
+      "updatedAt": "2026-06-13T11:30:53.303Z"
     }
   ],
   "tasks": [
@@ -570,7 +570,7 @@
   ],
   "conjunctions": [
     {
-      "_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "threatLevel": "critical",
       "collisionProbability": 0.000222,
       "maneuverDecision": "Engage Committee Recommendation",
@@ -586,16 +586,16 @@
       "satellite_name": "SENTINEL-3A",
       "threat_object_id": "debris-9042",
       "threat_object_name": "SL-8 Rocket Debris",
-      "closest_approach_time": "2026-06-13T11:40:20.458Z",
+      "closest_approach_time": "2026-06-13T12:07:53.306Z",
       "timeOffsetSeconds": 2220,
       "distance_km": 0.12,
       "probability": 0.000222,
       "urgency": "critical",
-      "createdAt": "2026-06-13T11:03:20.463Z",
-      "updatedAt": "2026-06-13T11:03:20.463Z"
+      "createdAt": "2026-06-13T11:30:53.314Z",
+      "updatedAt": "2026-06-13T11:30:53.314Z"
     },
     {
-      "_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "threatLevel": "critical",
       "collisionProbability": 0.000222,
       "maneuverDecision": "Engage Committee Recommendation",
@@ -605,19 +605,19 @@
         "Broadband Grid Traffic Optimization"
       ],
       "status": "active",
-      "satellite_a": "sat-9",
-      "satellite_b": "debris-2251",
-      "satellite_id": "sat-9",
-      "satellite_name": "METOP-B",
-      "threat_object_id": "debris-2251",
-      "threat_object_name": "Cosmos 2251 Fragment",
-      "closest_approach_time": "2026-06-13T12:00:20.491Z",
+      "satellite_a": "sat-2",
+      "satellite_b": "debris-1083",
+      "satellite_id": "sat-2",
+      "satellite_name": "STARLINK-32012",
+      "threat_object_id": "debris-1083",
+      "threat_object_name": "Fengyun-1C Particle",
+      "closest_approach_time": "2026-06-13T12:27:53.344Z",
       "timeOffsetSeconds": 3420,
       "distance_km": 0.09,
       "probability": 0.000222,
       "urgency": "critical",
-      "createdAt": "2026-06-13T11:03:20.497Z",
-      "updatedAt": "2026-06-13T11:03:20.497Z"
+      "createdAt": "2026-06-13T11:30:53.350Z",
+      "updatedAt": "2026-06-13T11:30:53.350Z"
     }
   ],
   "debates": [],
@@ -657,7 +657,7 @@
   ],
   "conjunctionevents": [
     {
-      "_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "satellite_id": "sat-8",
       "satellite_name": "SENTINEL-3A",
       "threat_object_id": "debris-9042",
@@ -676,7 +676,7 @@
       "last_updated_minutes_ago": 14,
       "confidence_status": "GREEN",
       "time_to_closest_approach_minutes": 37,
-      "closest_approach_time": "2026-06-13T11:40:20.458Z",
+      "closest_approach_time": "2026-06-13T12:07:53.306Z",
       "miss_distance_meters": 120,
       "collision_probability_ratio": "1 in 4,500",
       "collision_probability_decimal": 0.000222,
@@ -690,16 +690,16 @@
       "threat_level": "HIGH",
       "status": "active",
       "loop_cycle": 3,
-      "createdAt": "2026-06-13T11:03:20.460Z",
-      "updatedAt": "2026-06-13T11:03:20.460Z"
+      "createdAt": "2026-06-13T11:30:53.308Z",
+      "updatedAt": "2026-06-13T11:30:53.308Z"
     },
     {
-      "_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
-      "satellite_id": "sat-9",
-      "satellite_name": "METOP-B",
-      "threat_object_id": "debris-2251",
-      "threat_object_name": "Cosmos 2251 Fragment",
-      "threat_object_type": "Rocket Fragment",
+      "_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
+      "satellite_id": "sat-2",
+      "satellite_name": "STARLINK-32012",
+      "threat_object_id": "debris-1083",
+      "threat_object_name": "Fengyun-1C Particle",
+      "threat_object_type": "Space Debris",
       "data_source": "CelesTrak",
       "tracking_sources": [
         "Space-Track",
@@ -713,7 +713,7 @@
       "last_updated_minutes_ago": 14,
       "confidence_status": "GREEN",
       "time_to_closest_approach_minutes": 57,
-      "closest_approach_time": "2026-06-13T12:00:20.491Z",
+      "closest_approach_time": "2026-06-13T12:27:53.344Z",
       "miss_distance_meters": 90,
       "collision_probability_ratio": "1 in 4,500",
       "collision_probability_decimal": 0.000222,
@@ -727,14 +727,14 @@
       "threat_level": "HIGH",
       "status": "active",
       "loop_cycle": 3,
-      "createdAt": "2026-06-13T11:03:20.493Z",
-      "updatedAt": "2026-06-13T11:03:20.493Z"
+      "createdAt": "2026-06-13T11:30:53.346Z",
+      "updatedAt": "2026-06-13T11:30:53.346Z"
     }
   ],
   "maneuveroptions": [
     {
-      "_id": "5feab8da-7d1f-49a4-85fa-518cefd0397e",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "8cc2fe56-2b4b-4ce2-961c-7ee21347ddee",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-A",
       "name": "Along-Track Burn",
       "maneuver_type": "Prograde/Retrograde",
@@ -759,12 +759,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.469Z",
-      "updatedAt": "2026-06-13T11:03:20.469Z"
+      "createdAt": "2026-06-13T11:30:53.321Z",
+      "updatedAt": "2026-06-13T11:30:53.321Z"
     },
     {
-      "_id": "dbb8ad54-0e78-4803-a5d0-e56e8b62253a",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "49332454-bdf8-4f94-bafc-8f9cb0658ee3",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-B",
       "name": "Radial Burn",
       "maneuver_type": "Radial In/Out",
@@ -789,12 +789,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": true,
-      "createdAt": "2026-06-13T11:03:20.472Z",
-      "updatedAt": "2026-06-13T11:03:20.472Z"
+      "createdAt": "2026-06-13T11:30:53.324Z",
+      "updatedAt": "2026-06-13T11:30:53.324Z"
     },
     {
-      "_id": "a93ae84c-d0ee-46ee-a185-4cfc0a8fe8d3",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "048a1212-b4de-490d-94f8-f52e8ba1e366",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-C",
       "name": "Cross-Track Burn",
       "maneuver_type": "Normal/Antinormal",
@@ -819,12 +819,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.475Z",
-      "updatedAt": "2026-06-13T11:03:20.475Z"
+      "createdAt": "2026-06-13T11:30:53.327Z",
+      "updatedAt": "2026-06-13T11:30:53.327Z"
     },
     {
-      "_id": "029753c9-ad63-4ae2-9650-56e648d0b58c",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "a8e751af-e4b3-44cf-b05a-8f50bce799ee",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-D",
       "name": "Combined Burn",
       "maneuver_type": "Combined Vectors",
@@ -849,12 +849,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.479Z",
-      "updatedAt": "2026-06-13T11:03:20.479Z"
+      "createdAt": "2026-06-13T11:30:53.331Z",
+      "updatedAt": "2026-06-13T11:30:53.331Z"
     },
     {
-      "_id": "5b7e0ed3-dde4-41a8-8738-a0caf89e938f",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "ad7e6845-61dd-4bb3-a369-5487878f557d",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-E",
       "name": "Delayed Burn",
       "maneuver_type": "Delayed Response",
@@ -879,12 +879,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.482Z",
-      "updatedAt": "2026-06-13T11:03:20.482Z"
+      "createdAt": "2026-06-13T11:30:53.334Z",
+      "updatedAt": "2026-06-13T11:30:53.335Z"
     },
     {
-      "_id": "5ad3e2c4-d0bd-490c-9276-21b483cd5184",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "e0b257dc-8075-457c-a57e-f7ab1b1b0869",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-F",
       "name": "No Burn / Monitor Only",
       "maneuver_type": "Passive tracking",
@@ -909,12 +909,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.485Z",
-      "updatedAt": "2026-06-13T11:03:20.485Z"
+      "createdAt": "2026-06-13T11:30:53.338Z",
+      "updatedAt": "2026-06-13T11:30:53.338Z"
     },
     {
-      "_id": "a7756ab8-8e40-4a76-8cc5-923b9066fe4a",
-      "conjunction_id": "11e6a6a3-d6eb-4fec-a739-62adf34b9d93",
+      "_id": "e4fd3c24-3b4a-48e3-9bbc-92e4699e1329",
+      "conjunction_id": "77b99f9f-dcb2-4d1b-b2cd-9fbcc75a1f48",
       "option_code": "OP-G",
       "name": "Safe Mode + Maneuver",
       "maneuver_type": "Emergency payload shutoff",
@@ -939,12 +939,12 @@
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.488Z",
-      "updatedAt": "2026-06-13T11:03:20.488Z"
+      "createdAt": "2026-06-13T11:30:53.341Z",
+      "updatedAt": "2026-06-13T11:30:53.341Z"
     },
     {
-      "_id": "7e4ab5a8-0943-48f9-805e-3c75c251bba5",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "b5b05325-b0fb-4cf2-96c1-0259514e53cc",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-A",
       "name": "Along-Track Burn",
       "maneuver_type": "Prograde/Retrograde",
@@ -962,19 +962,19 @@
       "ground_station_dependency": "Bengaluru / Hyderabad",
       "risk_after_maneuver": "LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 209,
+      "fuel_after_maneuver_kg": 124,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 191,
+      "reserve_margin_kg": 106,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.504Z",
-      "updatedAt": "2026-06-13T11:03:20.504Z"
+      "createdAt": "2026-06-13T11:30:53.357Z",
+      "updatedAt": "2026-06-13T11:30:53.357Z"
     },
     {
-      "_id": "69d0157a-8eda-461f-9e62-c372095e0dae",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "d4a2a762-61f2-4a85-aaa7-61fdd6418e94",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-B",
       "name": "Radial Burn",
       "maneuver_type": "Radial In/Out",
@@ -992,19 +992,19 @@
       "ground_station_dependency": "Hyderabad",
       "risk_after_maneuver": "LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 206,
+      "fuel_after_maneuver_kg": 121,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 188,
+      "reserve_margin_kg": 103,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": true,
-      "createdAt": "2026-06-13T11:03:20.507Z",
-      "updatedAt": "2026-06-13T11:03:20.507Z"
+      "createdAt": "2026-06-13T11:30:53.360Z",
+      "updatedAt": "2026-06-13T11:30:53.360Z"
     },
     {
-      "_id": "04547e40-fbc6-4088-b8b7-a236322360fa",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "3f2fa8f5-e381-4aa8-af2b-b054008d6a5a",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-C",
       "name": "Cross-Track Burn",
       "maneuver_type": "Normal/Antinormal",
@@ -1022,19 +1022,19 @@
       "ground_station_dependency": "Bengaluru",
       "risk_after_maneuver": "VERY LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 202,
+      "fuel_after_maneuver_kg": 117,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 184,
+      "reserve_margin_kg": 99,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.510Z",
-      "updatedAt": "2026-06-13T11:03:20.511Z"
+      "createdAt": "2026-06-13T11:30:53.364Z",
+      "updatedAt": "2026-06-13T11:30:53.364Z"
     },
     {
-      "_id": "9e60f072-865e-4fc9-93ac-26917b44f046",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "fcd9452e-9e14-4e46-b007-1b226c4f6caf",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-D",
       "name": "Combined Burn",
       "maneuver_type": "Combined Vectors",
@@ -1052,19 +1052,19 @@
       "ground_station_dependency": "Hyderabad",
       "risk_after_maneuver": "VERY LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 204,
+      "fuel_after_maneuver_kg": 119,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 186,
+      "reserve_margin_kg": 101,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.514Z",
-      "updatedAt": "2026-06-13T11:03:20.514Z"
+      "createdAt": "2026-06-13T11:30:53.367Z",
+      "updatedAt": "2026-06-13T11:30:53.367Z"
     },
     {
-      "_id": "203e9ce1-f9bd-444d-b507-62c463d1901d",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "11da40d4-e5b8-4d8a-8f5c-93b184124f50",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-E",
       "name": "Delayed Burn",
       "maneuver_type": "Delayed Response",
@@ -1082,19 +1082,19 @@
       "ground_station_dependency": "Svalbard",
       "risk_after_maneuver": "MEDIUM until data update",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 207,
+      "fuel_after_maneuver_kg": 122,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 189,
+      "reserve_margin_kg": 104,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.517Z",
-      "updatedAt": "2026-06-13T11:03:20.518Z"
+      "createdAt": "2026-06-13T11:30:53.371Z",
+      "updatedAt": "2026-06-13T11:30:53.371Z"
     },
     {
-      "_id": "a8021b37-f58d-4079-94ec-1f3cb8e410b2",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "aa5db438-d260-4c8e-9a37-c2039a0d626e",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-F",
       "name": "No Burn / Monitor Only",
       "maneuver_type": "Passive tracking",
@@ -1112,19 +1112,19 @@
       "ground_station_dependency": "None",
       "risk_after_maneuver": "MEDIUM",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 210,
+      "fuel_after_maneuver_kg": 125,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 192,
+      "reserve_margin_kg": 107,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.522Z",
-      "updatedAt": "2026-06-13T11:03:20.522Z"
+      "createdAt": "2026-06-13T11:30:53.375Z",
+      "updatedAt": "2026-06-13T11:30:53.375Z"
     },
     {
-      "_id": "246a2590-5b70-45b1-bda2-e43d68f8a1ad",
-      "conjunction_id": "11fe38be-ff00-4fbf-b10e-2ad90c92b680",
+      "_id": "e027f8f1-6025-4a42-b6cd-07e4b28a684a",
+      "conjunction_id": "986fc67e-50f7-46f8-a4e2-18eb7c2815d4",
       "option_code": "OP-G",
       "name": "Safe Mode + Maneuver",
       "maneuver_type": "Emergency payload shutoff",
@@ -1142,15 +1142,15 @@
       "ground_station_dependency": "Hyderabad",
       "risk_after_maneuver": "MINIMAL",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 178,
+      "fuel_after_maneuver_kg": 93,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 160,
+      "reserve_margin_kg": 75,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T11:03:20.525Z",
-      "updatedAt": "2026-06-13T11:03:20.525Z"
+      "createdAt": "2026-06-13T11:30:53.378Z",
+      "updatedAt": "2026-06-13T11:30:53.378Z"
     }
   ],
   "operatordecisions": [],
