@@ -3,11 +3,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   Activity,
-  Brain,
   CheckCircle2,
   Download,
   Layers,
-  Sliders,
   ShieldAlert,
   RefreshCw,
   Server,
@@ -928,12 +926,12 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
         {/* LEFT COLUMN: REASSIGNMENT & DECISION */}
         <div className="lg:col-span-1 flex flex-col space-y-3 min-h-0 overflow-hidden">
           
-          {/* Consensus Decision Log */}
+          {/* Elected Satellite Profile */}
           <div className="flex-1 glass-panel border border-slate-800/80 p-3 rounded-xl flex flex-col min-h-0 overflow-hidden bg-[#090e1c]/40">
             <div className="border-b border-slate-800 pb-1 flex justify-between items-center shrink-0">
               <h4 className="font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1">
-                <Brain className="w-3.5 h-3.5 text-cyber-green animate-pulse" />
-                CONSENSUS LOG
+                <Server className="w-3.5 h-3.5 text-cyber-blue animate-pulse" />
+                ELECTED SATELLITE PROFILE
               </h4>
               <div className="flex items-center gap-1.5">
                 <button
@@ -942,87 +940,69 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
                 >
                   &larr; CORTEX
                 </button>
-                <span className="text-[7px] text-gray-500 uppercase font-mono">
-                  {simStep >= 5 ? 'RESOLVED' : simStep >= 3 ? 'SEARCHING' : 'STANDBY'}
+                <span className="text-[7px] text-gray-550 uppercase font-mono">
+                  {simStep >= 5 ? 'ACTIVE' : simStep >= 3 ? 'IDENTIFIED' : 'STANDBY'}
                 </span>
               </div>
             </div>
 
             <div className="flex-grow overflow-y-auto mt-2 space-y-2 pr-1 min-h-0">
-              {simStep < 3 ? (
+              {simStep < 5 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 border border-dashed border-slate-800/60 rounded p-4 uppercase select-none text-[8.5px]">
-                  <Activity className="w-5 h-5 text-slate-600 mb-1 animate-pulse" />
-                  No Active Search Run
-                  <span className="text-[6.5px] text-gray-600 mt-0.5 block">Awaiting CAM Trigger</span>
+                  <Activity className="w-5 h-5 text-slate-650 mb-1 animate-pulse" />
+                  {simStep >= 3 ? 'Electing Replacement...' : 'Awaiting Healing Request'}
+                  <span className="text-[6.5px] text-gray-550 mt-0.5 block">
+                    {simStep >= 3 ? 'Multi-agent consensus running' : 'Constellation is fully nominal'}
+                  </span>
                 </div>
               ) : (
                 <div className="space-y-2 text-[9px] leading-tight">
-                  <div className="text-slate-405 border-b border-slate-900 pb-1.5">
-                    <span className="text-cyber-blue font-bold">ISL CONSENSUS QUERY:</span> Coordinator <strong className="text-slate-200">{coordinatorId}</strong> queried neighboring LEO nodes.
+                  <div className="bg-slate-950/80 border border-slate-900 p-2 rounded-lg">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-[7px] text-gray-500 uppercase block font-bold">ACTIVE SPACECRAFT</span>
+                      <span className="px-1 rounded text-[7px] font-bold font-mono leading-none text-cyber-green bg-cyber-green/10 border border-cyber-green/20">
+                        RE-ASSIGNED
+                      </span>
+                    </div>
+                    <strong className="text-slate-100 text-[10.5px] font-bold font-mono">CORTEX Sentinel-5 (SAT-05)</strong>
+                    <span className="text-[7.5px] text-cyber-blue block font-bold font-mono mt-0.5">NORAD ID: 49512 | CLASS: LEO CONST</span>
                   </div>
 
                   <div className="space-y-1.5">
-                    {/* SAT-05 (Elected) */}
-                    <div className={`p-1.5 rounded border transition-all duration-350 ${simStep >= 5 ? 'bg-cyber-green/5 border-cyber-green/30 text-slate-300' : 'bg-slate-950/40 border-slate-900'}`}>
-                      <div className="flex justify-between items-center mb-0.5">
-                        <strong className="text-cyber-green">SAT-05 (Sentinel-5)</strong>
-                        <span className={`px-1 rounded text-[7px] font-bold font-mono leading-none ${simStep >= 5 ? 'text-cyber-green bg-cyber-green/10 border border-cyber-green/20' : 'text-gray-500'}`}>
-                          {simStep >= 5 ? 'ELECTED' : 'EVALUATING'}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[8px] text-slate-400">
-                        <div>Overlap: <span className="text-slate-200">94%</span></div>
-                        <div>Slew: <span className="text-slate-200">1.2°/s</span></div>
-                        <div>Fuel: <span className="text-slate-200">91.8 kg</span></div>
-                        <div>Conflict: <span className="text-cyber-green font-bold">NONE</span></div>
+                    {/* Orbit Details */}
+                    <div className="bg-slate-950/40 p-2 rounded border border-slate-900/60 space-y-1">
+                      <div className="text-[8px] text-gray-500 uppercase font-bold border-b border-slate-900 pb-0.5">ORBITAL PARAMETERS</div>
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[8.5px] font-mono">
+                        <div>Plane: <span className="text-slate-200">Delta Plane 3</span></div>
+                        <div>Phase: <span className="text-slate-200">120.0° Position</span></div>
+                        <div>Altitude: <span className="text-slate-200">549.8 km (LEO)</span></div>
+                        <div>Velocity: <span className="text-slate-200">7.58 km/s</span></div>
+                        <div>Inclination: <span className="text-slate-200">53.0°</span></div>
+                        <div>Relay Path: <span className="text-cyber-blue font-bold">SAT-02 &rarr; SAT-05</span></div>
                       </div>
                     </div>
 
-                    {/* SAT-03 */}
-                    <div className="p-1.5 rounded border bg-slate-950/40 border-slate-900 text-slate-400">
-                      <div className="flex justify-between items-center mb-0.5">
-                        <strong className="text-slate-300">SAT-03 (Sentinel-3)</strong>
-                        <span className="px-1 rounded text-[7px] font-bold font-mono leading-none text-cyber-orange bg-cyber-orange/10 border border-cyber-orange/20">
-                          REJECTED
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[8px]">
-                        <div>Overlap: <span className="text-slate-350">67%</span></div>
-                        <div>Slew: <span className="text-slate-350">4.8°/s</span></div>
-                        <div>Fuel: <span className="text-slate-350">74.5 kg</span></div>
-                        <div>Conflict: <span className="text-cyber-orange font-bold">MEDIUM</span></div>
+                    {/* Sensor / Payload specs */}
+                    <div className="bg-slate-950/40 p-2 rounded border border-slate-900/60 space-y-1">
+                      <div className="text-[8px] text-gray-505 uppercase font-bold border-b border-slate-900 pb-0.5">PAYLOAD SPECIFICATIONS</div>
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[8.5px] font-mono">
+                        <div>Instrument: <span className="text-slate-200">MSI-V4 Optical</span></div>
+                        <div>Swath Width: <span className="text-slate-200">120 km (Deficit Cover)</span></div>
+                        <div>Resolution: <span className="text-slate-200">0.5m GSD (Pan)</span></div>
+                        <div>Spectral Bands: <span className="text-slate-200">8 (VNIR + SWIR)</span></div>
+                        <div>Slew Capability: <span className="text-slate-200">&plusmn;45° Roll/Pitch</span></div>
+                        <div>Duty Cycle: <span className="text-slate-200">25% orbit max</span></div>
                       </div>
                     </div>
 
-                    {/* SAT-01 */}
-                    <div className="p-1.5 rounded border bg-slate-950/40 border-slate-900 text-slate-400">
-                      <div className="flex justify-between items-center mb-0.5">
-                        <strong className="text-slate-300">SAT-01 (Sentinel-1)</strong>
-                        <span className="px-1 rounded text-[7px] font-bold font-mono leading-none text-cyber-red bg-cyber-red/10 border border-cyber-red/20">
-                          REJECTED
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[8px]">
-                        <div>Overlap: <span className="text-slate-350">42%</span></div>
-                        <div>Slew: <span className="text-slate-350">2.1°/s</span></div>
-                        <div>Fuel: <span className="text-slate-350">89.2 kg</span></div>
-                        <div>Conflict: <span className="text-cyber-green font-bold">NONE</span></div>
-                      </div>
-                    </div>
-
-                    {/* SAT-06 */}
-                    <div className="p-1.5 rounded border bg-slate-950/40 border-slate-900 text-slate-400">
-                      <div className="flex justify-between items-center mb-0.5">
-                        <strong className="text-slate-300">SAT-06 (Sentinel-6)</strong>
-                        <span className="px-1 rounded text-[7px] font-bold font-mono leading-none text-cyber-red bg-cyber-red/10 border border-cyber-red/20">
-                          REJECTED
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[8px]">
-                        <div>Overlap: <span className="text-slate-355">35%</span></div>
-                        <div>Slew: <span className="text-slate-355">6.1°/s</span></div>
-                        <div>Fuel: <span className="text-slate-355">42.1 kg</span></div>
-                        <div>Conflict: <span className="text-cyber-red font-bold">HIGH</span></div>
+                    {/* Battery & Health */}
+                    <div className="bg-slate-950/40 p-2 rounded border border-slate-900/60 space-y-1">
+                      <div className="text-[8px] text-gray-500 uppercase font-bold border-b border-slate-900 pb-0.5">HEALTH & POWER DIAGNOSTICS</div>
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[8.5px] font-mono">
+                        <div>Battery SoC: <span className="text-cyber-green font-bold">98.4% (Charging)</span></div>
+                        <div>Solar Panels: <span className="text-cyber-green font-bold">Deploy/Nominal</span></div>
+                        <div>Transmitter: <span className="text-slate-200">Ka-Band (Active)</span></div>
+                        <div>Thermal Temp: <span className="text-slate-200">+22.4°C (Normal)</span></div>
                       </div>
                     </div>
                   </div>
@@ -1032,73 +1012,102 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
 
             {simStep >= 5 && (
               <div className="border-t border-slate-900 pt-1.5 mt-1.5 flex justify-between items-center text-[8px] text-gray-500 uppercase shrink-0">
-                <span>Confidence:</span>
-                <span className="text-cyber-green font-bold font-mono text-[9px] glow-text-green">98.42% Verified</span>
+                <span>CONSTELLATION HEALTH:</span>
+                <span className="text-cyber-green font-bold font-mono text-[9px] glow-text-green">5/6 NODES ACTIVE</span>
               </div>
             )}
           </div>
 
-          {/* Reassignment Optimizer Table */}
+          {/* Elected Satellite Selection Analysis */}
           <div className="flex-1 glass-panel border border-slate-800/80 p-3 rounded-xl flex flex-col min-h-0 overflow-hidden bg-[#090e1c]/40">
             <div className="flex justify-between items-center border-b border-slate-800/80 pb-1.5 shrink-0">
-              <h3 className="font-bold text-slate-205 uppercase tracking-wider flex items-center gap-1 text-[9px]">
-                <Sliders className="w-3.5 h-3.5 text-cyber-blue" />
-                OPTIMIZER METRICS
+              <h3 className="font-bold text-cyber-green uppercase tracking-wider flex items-center gap-1.5 text-[9.5px]">
+                <Check className="w-3.5 h-3.5 text-cyber-green animate-pulse" />
+                SELECTION RATIONALE
               </h3>
-              <span className="text-[8.5px] bg-cyber-blue/10 border border-cyber-blue/30 text-cyber-blue px-1.5 rounded font-bold font-mono">
-                {decisionTime}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-[7.5px] text-gray-550 uppercase font-mono">
+                  Time: <span className="text-cyber-blue font-bold">{decisionTime}</span>
+                </span>
+                <span className="text-[8.5px] bg-cyber-green/10 border border-cyber-green/30 text-cyber-green px-1.5 rounded font-bold font-mono">
+                  SAT-05 ELECTED
+                </span>
+              </div>
             </div>
 
-            <div className="flex-grow overflow-y-auto mt-2 min-h-0 pr-1">
-              <table className="w-full text-left border-collapse text-[8.5px]">
-                <thead>
-                  <tr className="border-b border-slate-900 text-gray-500 uppercase text-[7.5px] font-bold">
-                    <th className="pb-1">SAT</th>
-                    <th className="pb-1">OVERLAP</th>
-                    <th className="pb-1">SLEW</th>
-                    <th className="pb-1">FUEL</th>
-                    <th className="pb-1">CONFLICT</th>
-                    <th className="pb-1 text-right">SCORE</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-900/40 text-slate-350">
-                  {candidates.map((cand) => {
-                    const isSelected = cand.status === 'SELECTED' && simStep >= 5;
-                    return (
-                      <tr 
-                        key={cand.id} 
-                        className={`transition-all duration-300 ${
-                          isSelected 
-                            ? 'bg-cyber-green/5 text-cyber-green font-bold' 
-                            : 'hover:bg-slate-900/10'
-                        }`}
-                      >
-                        <td className="py-1.5 flex items-center gap-1">
-                          {isSelected && <Check className="w-3 h-3 text-cyber-green shrink-0 animate-pulse" />}
-                          <span className={isSelected ? 'text-cyber-green' : 'text-slate-200'}>{cand.id}</span>
-                        </td>
-                        <td className="py-1.5">{cand.visibilityOverlap}</td>
-                        <td className="py-1.5">{cand.slewMargin}</td>
-                        <td className="py-1.5">{cand.fuelBudget}%</td>
-                        <td className="py-1.5">
-                          <span className={`px-1 rounded text-[7px] font-bold ${
-                            cand.taskConflict === 'NONE' ? 'text-cyber-green bg-cyber-green/10' :
-                            cand.taskConflict === 'LOW' ? 'text-cyber-blue bg-cyber-blue/10' :
-                            cand.taskConflict === 'MEDIUM' ? 'text-cyber-orange bg-cyber-orange/10' :
-                            'text-cyber-red bg-cyber-red/10'
-                          }`}>
-                            {cand.taskConflict}
-                          </span>
-                        </td>
-                        <td className="py-1.5 text-right font-black font-mono">
-                          {cand.score}%
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            <div className="flex-grow overflow-y-auto mt-2.5 min-h-0 pr-1 space-y-3 text-[9px] leading-snug">
+              {/* Profile Card */}
+              <div className="bg-slate-950/80 border border-slate-900 p-2 rounded-lg flex justify-between items-center">
+                <div>
+                  <span className="text-[7px] text-gray-500 uppercase block font-bold">Selected Spacecraft</span>
+                  <strong className="text-slate-200 text-[10px] font-bold">CORTEX Sentinel-5 (SAT-05)</strong>
+                </div>
+                <div className="text-right">
+                  <span className="text-[7px] text-gray-500 uppercase block font-bold">Suitability Match</span>
+                  <strong className="text-cyber-green text-[10px] font-black glow-text-green">96.0% Score</strong>
+                </div>
+              </div>
+
+              {/* Rationale Paragraph */}
+              <p className="text-slate-400 leading-normal border-b border-slate-900 pb-2 text-[8.5px] font-mono">
+                <strong className="text-slate-200">Selection Decision:</strong> Coordinator node elected <span className="text-cyber-green font-bold">SAT-05</span> to heal the coverage hole over South America. It possesses the highest visibility overlap and zero timeline conflicts, ensuring zero disruption to existing global targets.
+              </p>
+
+              {/* Detailed Specs Bar */}
+              <div className="space-y-2">
+                {/* Overlap */}
+                <div className="space-y-0.5">
+                  <div className="flex justify-between text-[8px]">
+                    <span className="text-slate-400 uppercase font-bold font-mono">Visibility Overlap / Coverage Match</span>
+                    <span className="text-cyber-green font-bold font-mono">94.0%</span>
+                  </div>
+                  <div className="w-full bg-slate-900 h-1 rounded-full overflow-hidden">
+                    <div className="bg-cyber-green h-full rounded-full" style={{ width: '94%' }} />
+                  </div>
+                </div>
+
+                {/* Slew Rate */}
+                <div className="space-y-0.5">
+                  <div className="flex justify-between text-[8px]">
+                    <span className="text-slate-400 uppercase font-bold font-mono">Slew Margin / Settling Reaction Rate</span>
+                    <span className="text-slate-205 font-mono">1.2°/s (Attitude lock in 4.2s)</span>
+                  </div>
+                  <div className="w-full bg-slate-900 h-1 rounded-full overflow-hidden">
+                    <div className="bg-cyber-blue h-full rounded-full" style={{ width: '85%' }} />
+                  </div>
+                </div>
+
+                {/* Fuel Budget */}
+                <div className="space-y-0.5">
+                  <div className="flex justify-between text-[8px]">
+                    <span className="text-slate-400 uppercase font-bold font-mono">Energy Propellant Budget</span>
+                    <span className="text-cyber-blue font-bold font-mono">91.8 kg remaining</span>
+                  </div>
+                  <div className="w-full bg-slate-900 h-1 rounded-full overflow-hidden">
+                    <div className="bg-[#3b82f6] h-full rounded-full" style={{ width: '91.8%' }} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Elimination Breakdown */}
+              <div className="border-t border-slate-900 pt-2 space-y-1 shrink-0">
+                <span className="text-[7.5px] text-gray-550 uppercase block font-bold">
+                  Candidate Elimination Rationale ({candidates.filter(c => c.id !== 'SAT-05').length} Evaluated)
+                </span>
+                
+                <div className="grid grid-cols-3 gap-1 text-[7px] leading-tight">
+                  {candidates.filter(c => c.id !== 'SAT-05').map(cand => (
+                    <div key={cand.id} className="bg-slate-950/40 p-1.5 rounded border border-slate-900 text-slate-400">
+                      <strong className="text-slate-300 block mb-0.5">{cand.name.replace('CORTEX ', '')} ({cand.id})</strong>
+                      <span>
+                        {cand.id === 'SAT-01' && 'Overlap deficit (42% overlap). Rejected.'}
+                        {cand.id === 'SAT-03' && 'RF downlink timeline conflict. Rejected.'}
+                        {cand.id === 'SAT-06' && 'P0 scan conflict & low fuel (42.1%).'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* KPI gauges strip */}
@@ -1114,8 +1123,8 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
                   </div>
                 </div>
                 <div>
-                  <span className="text-[6.5px] text-gray-550 uppercase block leading-none">CAPACITY</span>
-                  <span className="text-[7.5px] text-slate-300 font-bold block leading-tight">Nominal Fill</span>
+                  <span className="text-[6.5px] text-gray-550 uppercase block leading-none font-bold">CAPACITY</span>
+                  <span className="text-[7.5px] text-slate-300 font-bold block leading-tight font-mono">Nominal Fill</span>
                 </div>
               </div>
 
