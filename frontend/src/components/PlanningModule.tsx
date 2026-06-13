@@ -353,6 +353,61 @@ export const PlanningModule: React.FC<PlanningModuleProps> = ({
     return "MEDIUM (LEO Passive)";
   };
 
+  const getPlannedOrbitPath = (altitude: number, inclinationDeg: number, raanDeg: number = 120.45) => {
+    const EARTH_RADIUS = 6371.0;
+    const r = EARTH_RADIUS + altitude;
+    const inc = (inclinationDeg * Math.PI) / 180.0;
+    const raan = (raanDeg * Math.PI) / 180.0;
+    const steps = 120;
+    const path: [number, number, number][] = [];
+
+    for (let i = 0; i <= steps; i++) {
+      const theta = (i / steps) * 2.0 * Math.PI;
+      const xOrb = r * Math.cos(theta);
+      const yOrb = r * Math.sin(theta);
+
+      const xRot = xOrb;
+      const yRot = yOrb * Math.cos(inc);
+      const zRot = yOrb * Math.sin(inc);
+
+      const xFinal = xRot * Math.cos(raan) - yRot * Math.sin(raan);
+      const yFinal = xRot * Math.sin(raan) + yRot * Math.cos(raan);
+      const zFinal = zRot;
+
+      path.push([xFinal, yFinal, zFinal]);
+    }
+    return path;
+  };
+
+  const getPlannedOrbits = () => {
+    const plannedSatellites = [...satellites];
+    const plannedOrbits = { ...orbits };
+
+    if (activeMission && activeMission.orbit) {
+      const alt = activeMission.orbit.altitude || 650;
+      const inc = activeMission.orbit.inclination || 98.0;
+      const raan = activeMission.orbit.raan || 120.45;
+      const path = getPlannedOrbitPath(alt, inc, raan);
+
+      plannedOrbits['planned-sat'] = path;
+
+      const pos = path[0];
+      plannedSatellites.push({
+        id: 'planned-sat',
+        name: activeMission.missionName || 'PLANNED SATELLITE',
+        norad_id: 'PLANNED',
+        tle_line1: '',
+        tle_line2: '',
+        fuel_budget: activeMission.fuelBudget?.totalFuelMargin || 100,
+        current_position: { x: pos[0], y: pos[1], z: pos[2], alt },
+        risk_status: 'planned'
+      });
+    }
+    return { plannedSatellites, plannedOrbits };
+  };
+
+  const { plannedSatellites, plannedOrbits } = getPlannedOrbits();
+
   return (
     <div className="flex-grow p-3.5 flex flex-col space-y-3 max-w-[1700px] w-full mx-auto h-[calc(100vh-76px)] overflow-hidden font-mono text-[10px] text-slate-300 bg-[#02040c]">
       
@@ -812,8 +867,8 @@ export const PlanningModule: React.FC<PlanningModuleProps> = ({
                 {/* 3D Canvas Box */}
                 <div className="md:col-span-7 h-48 relative min-h-0">
                   <OrbitCanvas
-                    satellites={satellites}
-                    orbits={orbits}
+                    satellites={plannedSatellites}
+                    orbits={plannedOrbits}
                     activeConjunction={activeConjunction}
                   />
                 </div>

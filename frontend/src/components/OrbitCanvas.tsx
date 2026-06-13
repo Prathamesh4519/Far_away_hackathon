@@ -188,12 +188,13 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({ satellites, orbits, ac
         if (sat.risk_status === 'critical') color = 0xff0055;
         else if (sat.risk_status === 'high_risk') color = 0xff9900;
         else if (sat.risk_status === 'warning') color = 0xffdd00;
+        else if (sat.risk_status === 'planned') color = 0xf59e0b; // Amber/Gold
       }
 
       const material = new THREE.LineBasicMaterial({
         color: color,
         transparent: true,
-        opacity: sat?.risk_status === 'critical' ? 0.8 : 0.35
+        opacity: sat?.risk_status === 'critical' ? 0.8 : sat?.risk_status === 'planned' ? 0.95 : 0.35
       });
 
       const line = new THREE.Line(geometry, material);
@@ -224,9 +225,10 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({ satellites, orbits, ac
       if (sat.risk_status === 'critical') color = 0xff0055;
       else if (sat.risk_status === 'high_risk') color = 0xff9900;
       else if (sat.risk_status === 'warning') color = 0xffdd00;
+      else if (sat.risk_status === 'planned') color = 0xf59e0b; // Amber/Gold
 
       // Small glowing dot for satellite
-      const satGeo = new THREE.SphereGeometry(0.06, 8, 8);
+      const satGeo = sat.risk_status === 'planned' ? new THREE.SphereGeometry(0.09, 8, 8) : new THREE.SphereGeometry(0.06, 8, 8);
       const satMat = new THREE.MeshBasicMaterial({ color: color });
       const satMesh = new THREE.Mesh(satGeo, satMat);
       satMesh.position.set(x, y, z);
