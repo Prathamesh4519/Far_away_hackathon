@@ -28,6 +28,7 @@ import globalIntelRouter from './routes/globalIntelRoutes.js';
 import cortexRouter from './routes/cortexRoutes.js';
 import missionRouter from './routes/missionRoutes.js';
 import missionsRouter from './routes/missionsRouter.js';
+import planningRouter from './routes/planningRoutes.js';
 import { propagateAllSatellites } from './services/celesTrakService.js';
 
 dotenv.config();
@@ -902,6 +903,7 @@ app.use('/api/global-intel', globalIntelRouter);
 app.use('/api/cortex', cortexRouter);
 app.use('/api/mission', missionRouter);
 app.use('/api/missions', missionsRouter);
+app.use('/api/planning', planningRouter);
 
 // 1. AUTHENTICATION
 app.post('/api/auth/signup', async (req, res) => {
