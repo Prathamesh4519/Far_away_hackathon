@@ -3,6 +3,8 @@ import io from 'socket.io-client';
 import { LandingPage } from './components/LandingPage.tsx';
 import { PlanningModule } from './components/PlanningModule.tsx';
 import { SchedulingModule } from './components/SchedulingModule.tsx';
+
+
 import { CortexModule } from './components/CortexModule.tsx';
 import { LiveFeedModule } from './components/LiveFeedModule.tsx';
 import { DashboardModule } from './components/DashboardModule.tsx';
@@ -343,10 +345,12 @@ function App() {
       const path = window.location.pathname;
       let page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing' = 'home';
       if (path === '/cortex') page = 'cortex';
-      else if (path === '/satellite-feed') page = 'threatcenter';
-      else if (path === '/mission-healing') page = 'healing';
       else if (path === '/planning') page = 'planning';
       else if (path === '/scheduling') page = 'scheduling';
+      else if (path === '/satellite-feed') page = 'threatcenter';
+      else if (path === '/mission-healing') page = 'healing';
+      
+      
       else if (path === '/livefeed') page = 'livefeed';
       else if (path === '/globalintel') page = 'globalintel';
       else if (path === '/dashboard') page = 'dashboard';
@@ -533,10 +537,12 @@ function App() {
   const handlePageNavigate = (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing') => {
     let path = '/';
     if (page === 'cortex') path = '/cortex';
-    else if (page === 'threatcenter') path = '/satellite-feed';
-    else if (page === 'healing') path = '/mission-healing';
     else if (page === 'planning') path = '/planning';
     else if (page === 'scheduling') path = '/scheduling';
+    else if (page === 'threatcenter') path = '/satellite-feed';
+    else if (page === 'healing') path = '/mission-healing';
+    
+    
     else if (page === 'livefeed') path = '/livefeed';
     else if (page === 'globalintel') path = '/globalintel';
     else if (page === 'dashboard') path = '/dashboard';

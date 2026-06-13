@@ -46,6 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, isConnec
           <Satellite className="w-3 h-3" />
           <span className="hidden md:inline">Mission Planner &amp; Scheduler</span>
         </button>
+
         <button
           onClick={() => onNavigate('cortex')}
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded text-[9px] uppercase font-mono tracking-wider transition-all duration-300 ${

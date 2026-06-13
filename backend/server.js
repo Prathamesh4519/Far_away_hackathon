@@ -905,6 +905,20 @@ app.use('/api/mission', missionRouter);
 app.use('/api/missions', missionsRouter);
 app.use('/api/planning', planningRouter);
 
+app.get('/api/orbits', async (req, res) => {
+  try {
+    const list = await Satellite.find();
+    const orbits = {};
+    for (const s of list) {
+      const path = getOrbitPath(s.tle_line1, s.tle_line2, 120);
+      orbits[s.satelliteId || s.id] = path;
+    }
+    res.json(orbits);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // 1. AUTHENTICATION
 app.post('/api/auth/signup', async (req, res) => {
   const { name, email, password, organization } = req.body;
