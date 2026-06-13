@@ -63,7 +63,7 @@ interface CortexModuleProps {
   onRunWhatIf: (scenario: string) => Promise<void>;
   onSendCommand: (cmdText: string) => Promise<any>;
   demoStep: number;
-  onNavigate: (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter') => void;
+  onNavigate: (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing') => void;
   // Shared Cortex simulation states
   sharedCortexStatus?: 'STANDBY' | 'ACTIVE' | 'EXECUTING' | 'REPLANNING';
   setSharedCortexStatus?: React.Dispatch<React.SetStateAction<'STANDBY' | 'ACTIVE' | 'EXECUTING' | 'REPLANNING'>>;
@@ -1254,7 +1254,15 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                   <Brain className="w-4 h-4 text-cyber-orange animate-pulse" />
                   PENDING ORBITAL CONJUNCTION &mdash; DETECTED THREAT
                 </span>
-                <span className="text-[9.5px] text-gray-500 font-bold uppercase">TLE REGISTRY: CDM-2026-08492</span>
+                <div className="flex items-center gap-3 font-mono">
+                  <button
+                    onClick={() => onNavigate('healing')}
+                    className="text-[10px] text-cyber-blue hover:text-cyber-blue/80 font-bold uppercase tracking-wider transition-all duration-300 bg-cyber-blue/10 border border-cyber-blue/30 px-2 py-0.5 rounded shadow-glow-blue"
+                  >
+                    View Self-Healing Response &rarr;
+                  </button>
+                  <span className="text-[9.5px] text-gray-500 font-bold uppercase">TLE REGISTRY: CDM-2026-08492</span>
+                </div>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1382,7 +1390,15 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                       <AlertOctagon className="w-4 h-4 text-cyber-red" />
                                       CRITICAL CONJUNCTION ALERT
                                     </span>
-                                    <span className="text-[10px] text-gray-500 font-bold uppercase">{activeConj.cdm_id || 'CDM-2026-08492'}</span>
+                                    <div className="flex items-center gap-3">
+                                      <button
+                                        onClick={() => onNavigate('healing')}
+                                        className="text-[10px] text-cyber-blue hover:text-cyber-blue/80 font-bold uppercase tracking-wider transition-all duration-300 bg-cyber-blue/10 border border-cyber-blue/30 px-2 py-0.5 rounded shadow-glow-blue"
+                                      >
+                                        View Self-Healing Response &rarr;
+                                      </button>
+                                      <span className="text-[10px] text-gray-500 font-bold uppercase">{activeConj.cdm_id || 'CDM-2026-08492'}</span>
+                                    </div>
                                   </div>
                                   
                                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[11px] leading-relaxed">

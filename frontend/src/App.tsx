@@ -12,6 +12,7 @@ import { Navbar } from './components/Navbar.tsx';
 import { GlobalIntelModule } from './components/GlobalIntelModule.tsx';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CortexThreatResponseCenter } from './components/CortexThreatResponseCenter.tsx';
+import { MissionHealingModule } from './components/MissionHealingModule.tsx';
 
 // Connect Socket.io
 const socket = io('http://localhost:5000');
@@ -62,7 +63,7 @@ interface Debate {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState<'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter'>('home');
+  const [activePage, setActivePage] = useState<'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing'>('home');
   const [satellites, setSatellites] = useState<Satellite[]>([]);
   const [orbits, setOrbits] = useState<Record<string, [number, number, number][]>>({});
   const [conjunctions, setConjunctions] = useState<Conjunction[]>([]);
@@ -340,9 +341,10 @@ function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      let page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' = 'home';
+      let page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing' = 'home';
       if (path === '/cortex') page = 'cortex';
       else if (path === '/satellite-feed') page = 'threatcenter';
+      else if (path === '/mission-healing') page = 'healing';
       else if (path === '/planning') page = 'planning';
       else if (path === '/scheduling') page = 'scheduling';
       else if (path === '/livefeed') page = 'livefeed';
@@ -528,10 +530,11 @@ function App() {
   };
 
   // Navigations route guards
-  const handlePageNavigate = (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter') => {
+  const handlePageNavigate = (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing') => {
     let path = '/';
     if (page === 'cortex') path = '/cortex';
     else if (page === 'threatcenter') path = '/satellite-feed';
+    else if (page === 'healing') path = '/mission-healing';
     else if (page === 'planning') path = '/planning';
     else if (page === 'scheduling') path = '/scheduling';
     else if (page === 'livefeed') path = '/livefeed';
@@ -703,6 +706,19 @@ function App() {
                   setSharedActiveDetailStage={setSharedActiveDetailStage}
                   sharedActiveConj={sharedActiveConj}
                   setSharedActiveConj={setSharedActiveConj}
+                />
+              )}
+
+              {activePage === 'healing' && (
+                <MissionHealingModule
+                  activeConjunction={activeConj}
+                  satellites={satellites}
+                  sharedCycleState={sharedCycleState}
+                  sharedCortexStatus={sharedCortexStatus}
+                  sharedManeuverCompleted={sharedManeuverCompleted}
+                  sharedFuelRemaining={sharedFuelRemaining}
+                  sharedSelectedOptionId={sharedSelectedOptionId}
+                  onNavigate={handlePageNavigate}
                 />
               )}
 

@@ -2,8 +2,8 @@ import React from 'react';
 import { ShieldAlert, Activity, RotateCcw, Home, Satellite, Cpu, Camera, BarChart2, LogOut, Globe } from 'lucide-react';
 
 interface NavbarProps {
-  activePage: 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'globalintel';
-  onNavigate: (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel') => void;
+  activePage: 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'globalintel' | 'healing';
+  onNavigate: (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'healing') => void;
   isConnected: boolean;
   onReset: () => void;
   user: any | null;
@@ -56,6 +56,17 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, isConnec
         >
           <Cpu className="w-3 h-3" />
           <span className="hidden md:inline">Cortex</span>
+        </button>
+        <button
+          onClick={() => onNavigate('healing')}
+          className={`flex items-center gap-1 px-2.5 py-1.5 rounded text-[9px] uppercase font-mono tracking-wider transition-all duration-300 ${
+            activePage === 'healing'
+              ? 'bg-cyber-blue text-slate-950 font-bold shadow-glow-blue'
+              : 'text-gray-400 hover:text-slate-200 hover:bg-slate-800/50'
+          }`}
+        >
+          <Activity className="w-3 h-3" />
+          <span className="hidden md:inline">Mission Healing</span>
         </button>
         <button
           onClick={() => onNavigate('livefeed')}
